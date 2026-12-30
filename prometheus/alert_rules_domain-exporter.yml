@@ -14,7 +14,7 @@ groups:
           summary: '{{ .domain }}: domain is expiring'
           description: 'Domain {{ .domain }} will expire in less than 30 days'
           description_short: "Осталось {{  | humanize }} дней"
-          value: "{{  }}"
+          value: "{{ $value }}"
 
       - alert: DomainExpiringLessThen5Days
         expr: >
@@ -27,7 +27,7 @@ groups:
           summary: '{{ .domain }}: domain is expiring'
           description: 'Domain {{ .domain }} will expire in less than 5 days'
           description_short: "Осталось {{  | humanize }} дней ( ахтунг )"
-          value: "{{  }}"
+          value: "{{ $value }}"
 
       - alert: DomainProbeFailure
         expr: max_over_time(domain_probe_success[75m]) == 0
@@ -38,7 +38,7 @@ groups:
           summary: '{{ .domain }}: cannot probe'
           description: 'Domain {{ .domain }} is not valid. Cannot probe'
           description_short: "Domain {{ .domain }} is not valid. Cannot probe"
-          value: "{{  }}"
+          value: "{{ $value }}"
 
       - alert: DomainProbeMissing
         expr: absent_over_time(domain_probe_success[3h])
